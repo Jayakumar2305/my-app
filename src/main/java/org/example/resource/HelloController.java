@@ -31,5 +31,11 @@ public class HelloController {
     public java.util.List<Employee> getAllEmployees() {
         return employeeService.getAllEmployees();
     }
+
+    @DeleteMapping("/employees/{id}")
+    public String deleteEmployee(@PathVariable Long id) {
+        employeeService.deleteEmployee(id);
+        return "Employee with ID " + id + " has been deleted successfully.";
+    }
 }
 
